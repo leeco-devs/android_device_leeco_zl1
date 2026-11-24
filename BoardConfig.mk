@@ -33,8 +33,13 @@ TARGET_BOARD_INFO_FILE ?= $(DEVICE_PATH)/board-info.txt
 TARGET_OTA_ASSERT_DEVICE := le_zl0,le_zl1,LEX720,LEX722,LEX727,zl0,zl1
 
 # Kernel
+# build/make does not read BOARD_KERNEL_TAGS_OFFSET / BOARD_RAMDISK_OFFSET, so
+# feed them to mkbootimg explicitly. They match mkbootimg's defaults today, but
+# only through this channel do they apply at all; if the kernel ever outgrows
+# the 0x01000000 ramdisk point the image would silently overlap without this.
 BOARD_KERNEL_TAGS_OFFSET := 0x00000100
 BOARD_RAMDISK_OFFSET     := 0x01000000
+BOARD_MKBOOTIMG_ARGS += --ramdisk_offset $(BOARD_RAMDISK_OFFSET) --tags_offset $(BOARD_KERNEL_TAGS_OFFSET)
 
 # zl1 config fragment on top of the LeEco common one from BoardConfigCommon.mk
 TARGET_KERNEL_ADDITIONAL_CONFIG += vendor/leeco/leeco_zl1.conf
