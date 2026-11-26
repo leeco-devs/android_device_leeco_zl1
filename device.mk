@@ -63,8 +63,5 @@ PRODUCT_PACKAGES += \
     fakelogprint \
     libshims_gxfpd
 
-# Vendor properties
--include $(LOCAL_PATH)/vendor_prop.mk
-
 # msm8996-common
 $(call inherit-product, device/leeco/msm8996-common/msm8996.mk)
