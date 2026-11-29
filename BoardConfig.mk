@@ -41,8 +41,7 @@ BOARD_KERNEL_TAGS_OFFSET := 0x00000100
 BOARD_RAMDISK_OFFSET     := 0x01000000
 BOARD_MKBOOTIMG_ARGS += --ramdisk_offset $(BOARD_RAMDISK_OFFSET) --tags_offset $(BOARD_KERNEL_TAGS_OFFSET)
 
-# zl1 config fragment on top of the LeEco common one from BoardConfigCommon.mk
-TARGET_KERNEL_ADDITIONAL_CONFIG += vendor/leeco/leeco_zl1.conf
+TARGET_KERNEL_CONFIG := vendor/leeco/leeco_zl1_defconfig
 
 # Partitions
 BOARD_USERDATAIMAGE_PARTITION_SIZE := 58134835200
