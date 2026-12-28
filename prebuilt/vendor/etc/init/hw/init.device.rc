@@ -25,5 +25,7 @@
 # ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #
 
+import /vendor/etc/init/hw/loggy.rc
+
 on boot
     chmod 0644 /dev/smartpa_f0_detect
